@@ -4,7 +4,7 @@ public static class ClothSet
 {
     public static bool On = true, Auto = false; public static int Quality = 2, Target = 30, Level = 2; public static readonly string[] Names = { "Low", "Medium", "High" };
     public static readonly int[] Panels = { 12, 16, 24 }, Rings = { 9, 11, 15 }, Rate = { 240, 360, 480 }, Around = { 48, 64, 96 }, Per = { 2, 2, 2 };
-    static string Where { get { return KSPUtil.ApplicationRootPath + "GameData/ClothChutes/PluginData/settings.cfg"; } }
+    static string Where { get { return KSPUtil.ApplicationRootPath + "GameData/ProceduralParachutesRedux/PluginData/settings.cfg"; } }
     public static void Load() { try { var n = ConfigNode.Load(Where); if (n == null) return; n.TryGetValue("on", ref On); n.TryGetValue("auto", ref Auto); n.TryGetValue("quality", ref Quality); n.TryGetValue("target", ref Target); Quality = Mathf.Clamp(Quality, 0, 2); Target = Mathf.Clamp(Target, 15, 144); } catch (Exception e) { Debug.LogWarning("[ClothChutes] settings: " + e.Message); } Level = Quality; }
     public static void Save() { try { Directory.CreateDirectory(Path.GetDirectoryName(Where)); var n = new ConfigNode(); n.AddValue("on", On); n.AddValue("auto", Auto); n.AddValue("quality", Quality); n.AddValue("target", Target); n.Save(Where); } catch (Exception e) { Debug.LogWarning("[ClothChutes] settings: " + e.Message); } }
 }
@@ -43,7 +43,7 @@ public class ClothView : MonoBehaviour
     }
     static void Looks()
     {
-        if (cloth != null) return; Shader s = Shader.Find("KSP/Diffuse") ?? Shader.Find("Diffuse"); cloth = new Material(s); Texture2D t = GameDatabase.Instance.GetTexture("ClothChutes/Textures/fabric", false); if (t != null) { cloth.mainTexture = t; t.anisoLevel = 8; } line = new Material(s); line.mainTexture = Texture2D.whiteTexture; line.color = new Color(.62f, .60f, .55f);
+        if (cloth != null) return; Shader s = Shader.Find("KSP/Diffuse") ?? Shader.Find("Diffuse"); cloth = new Material(s); Texture2D t = GameDatabase.Instance.GetTexture("ProceduralParachutesRedux/Textures/fabric", false); if (t != null) { cloth.mainTexture = t; t.anisoLevel = 8; } line = new Material(s); line.mainTexture = Texture2D.whiteTexture; line.color = new Color(.62f, .60f, .55f);
     }
     void Copy() { float[] p = skin.Pos, n = skin.Nor; for (int i = 0, j = 0; i < vp.Length; i++, j += 3) { vp[i].x = p[j]; vp[i].y = p[j + 1]; vp[i].z = p[j + 2]; vn[i].x = n[j]; vn[i].y = n[j + 1]; vn[i].z = n[j + 2]; } }
     public void Stop() { if (go != null) go.SetActive(false); shown = false; if (stock != null && own) { foreach (Renderer r in stock) if (r != null) r.enabled = true; own = false; } }
@@ -94,7 +94,7 @@ public class ClothMain : MonoBehaviour
     static readonly List<ClothView> All = new List<ClothView>(); ApplicationLauncherButton button; bool show; Rect win = new Rect(-1, 120, 270, 10); float scan, slow, fast, fps = 60; static Texture2D icon;
     void Awake() { All.Clear(); ClothSet.Load(); GameEvents.onGUIApplicationLauncherReady.Add(Ready); GameEvents.onGUIApplicationLauncherDestroyed.Add(Gone); if (ApplicationLauncher.Ready) Ready(); }
     void OnDestroy() { GameEvents.onGUIApplicationLauncherReady.Remove(Ready); GameEvents.onGUIApplicationLauncherDestroyed.Remove(Gone); Gone(); All.Clear(); }
-    void Ready() { if (button != null || ApplicationLauncher.Instance == null) return; if (icon == null) icon = GameDatabase.Instance.GetTexture("ClothChutes/Textures/icon", false) ?? Texture2D.whiteTexture; button = ApplicationLauncher.Instance.AddModApplication(() => show = true, () => show = false, null, null, null, null, ApplicationLauncher.AppScenes.FLIGHT, icon); }
+    void Ready() { if (button != null || ApplicationLauncher.Instance == null) return; if (icon == null) icon = GameDatabase.Instance.GetTexture("ProceduralParachutesRedux/Textures/icon", false) ?? Texture2D.whiteTexture; button = ApplicationLauncher.Instance.AddModApplication(() => show = true, () => show = false, null, null, null, null, ApplicationLauncher.AppScenes.FLIGHT, icon); }
     void Gone() { if (button != null && ApplicationLauncher.Instance != null) ApplicationLauncher.Instance.RemoveModApplication(button); button = null; }
     void Update()
     {
