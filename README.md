@@ -1,8 +1,8 @@
 # Procedural Parachutes Redux (PPR)
 
-![Three chutes deployed](screenshots/ppr-01.jpg)
-![Chutes opening](screenshots/ppr-02.jpg)
-![Chutes in the sky](screenshots/ppr-03.jpg)
+<img src="screenshots/ppr-01.jpg" width="480" alt="Three chutes deployed">
+<img src="screenshots/ppr-02.jpg" width="480" alt="Chutes opening">
+<img src="screenshots/ppr-03.jpg" width="480" alt="Chutes in the sky">
 
 **First release (v0.1), expect issues.**
 
