@@ -19,22 +19,22 @@ First release (v0.1). It works in the game, but expect bugs. Please report what 
 - Works on all parachutes
 
 ## Install
-Copy the folder `GameData/ClothChutes` into your KSP `GameData` folder.
+Copy the folder `GameData/ProceduralParachutesRedux` into your KSP `GameData` folder.
 
 ## Remove
-Close the game and delete `GameData/ClothChutes`.
+Close the game and delete `GameData/ProceduralParachutesRedux`.
 
 ## Build
-`src/build.sh` builds `ClothChutes.dll` from the sources. It needs the KSP `Managed` folder and the Microsoft .NET Framework 4 C# compiler (csc.exe).
+`src/build.sh` builds the mod's DLL from the sources (it was called ClothChutes.dll before the rename; the released DLL is ProceduralParachutesRedux.dll). It needs the KSP `Managed` folder and the Microsoft .NET Framework 4 C# compiler (csc.exe).
 
 ## Files
 - `src/ClothCore.cs`: the cloth simulation, on its own thread
 - `src/ClothSkin.cs`: puts the cloth on the parachute model
 - `src/ClothChutes.cs`: the KSP part module and the toolbar window
-- `GameData/ClothChutes/`: the ready-to-use mod
+- `GameData/ProceduralParachutesRedux/`: the ready-to-use mod
 
 ## Name
-Name: **Procedural Parachutes Redux (PPR)**. The game files still use the old folder name ClothChutes until the next build.
+Name: **Procedural Parachutes Redux (PPR)**. The game folder and DLL use this name too.
 
 ## License
 MIT. See LICENSE.
