@@ -113,7 +113,7 @@ public class ClothMain : MonoBehaviour
         }
         return o == null ? null : o.ToArray();
     }
-    void OnGUI() { if (!show) return; GUI.skin = HighLogic.Skin; if (win.x < 0) win.x = Screen.width - 330; win = GUILayout.Window(734215, win, Draw, "Cloth parachutes"); win.x = Mathf.Clamp(win.x, 0, Screen.width - win.width); win.y = Mathf.Clamp(win.y, 0, Screen.height - 60); }
+    void OnGUI() { if (!show) return; GUI.skin = HighLogic.Skin; if (win.x < 0) win.x = Screen.width - 330; win = GUILayout.Window(734215, win, Draw, "Procedural Parachutes Redux"); win.x = Mathf.Clamp(win.x, 0, Screen.width - win.width); win.y = Mathf.Clamp(win.y, 0, Screen.height - 60); }
     void Draw(int id)
     {
         bool on = GUILayout.Toggle(ClothSet.On, ClothSet.On ? " Realistic cloth: ON" : " Realistic cloth: OFF (normal KSP)"); if (on != ClothSet.On) { ClothSet.On = on; ClothSet.Save(); }
