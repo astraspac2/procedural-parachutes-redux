@@ -1,11 +1,17 @@
-# Procedural Parachutes Redux (PPR), KSP mod, private test
+# Procedural Parachutes Redux (PPR)
+
+![Three chutes deployed](screenshots/ppr-01.jpg)
+![Chutes opening](screenshots/ppr-02.jpg)
+![Chutes in the sky](screenshots/ppr-03.jpg)
+
+**First release (v0.1), expect issues.**
 
 Real moving cloth for the parachutes of Kerbal Space Program (PPR for short).
 
 **Only the look changes.** Braking, crafts and saves stay the same.
 
 ## Status
-Private test version. Works in the game, still being checked. Not for public release yet.
+First release (v0.1). It works in the game, but expect bugs. Please report what you see.
 
 ## Features
 - Toolbar button during flight: **ON / OFF** (normal KSP parachute animation when off)
