@@ -37,4 +37,4 @@ Close the game and delete `GameData/ClothChutes`.
 Name: **Procedural Parachutes Redux (PPR)**. The game files still use the old folder name ClothChutes until the next build.
 
 ## License
-Not decided yet. Until then: all rights reserved.
+MIT. See LICENSE.
