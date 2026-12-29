@@ -1,6 +1,6 @@
-# Cloth Chutes (KSP mod, private test)
+# Procedural Parachutes Redux (PPR), KSP mod, private test
 
-Real moving cloth for the parachutes of Kerbal Space Program.
+Real moving cloth for the parachutes of Kerbal Space Program (PPR for short).
 
 **Only the look changes.** Braking, crafts and saves stay the same.
 
@@ -28,7 +28,7 @@ Close the game and delete `GameData/ClothChutes`.
 - `GameData/ClothChutes/`: the ready-to-use mod
 
 ## Name
-Working name: **ClothChutes**. A better name is still open.
+Name: **Procedural Parachutes Redux (PPR)**. The game files still use the old folder name ClothChutes until the next build.
 
 ## License
 Not decided yet. Until then: all rights reserved.
